@@ -1,0 +1,21 @@
+1. Username: $USER
+2. Home Directory: $HOME
+3. Current Shell: $SHELL
+4. Current Date and Time: $(date)
+5. System Uptime: $(uptime -p)
+6. Hostname: $(hostname)
+7. Operating System: $(uname -o)
+8. Kernel Version: $(uname -r)
+9. CPU Info: $(lscpu | grep 'Model name' | awk -F: '{print $2}')
+10. Memory Info: $(free -h | grep Mem | awk '{print $2 " total, " $3 " used"}')
+11. Disk Usage: $(df -h / | awk 'NR==2 {print $5 " used on /"}')
+12. Logged In Users: $(who | wc -l)
+13. Default Editor: $EDITOR
+14. Bash Version: $BASH_VERSION
+15. IP Address: $(hostname -I | awk '{print $1}')
+16. Top Process: $(ps -eo comm,%mem --sort=-%mem | head -n 2 | tail -n 1)
+17. Current Directory: $(pwd)
+18. Number of Files Here: $(ls | wc -l)
+19. Last Login: $(last -n 1 $USER | head -n 1)
+20. Internet Check: $(ping -c 1 google.com >/dev/null 2>&1 && echo "Connected" || echo "Disconnected")
+
